@@ -41,8 +41,20 @@ release:
   header: |
     Offline OpenAPI → Agent tools with governance lint.
 
+    **macOS (both chips):**
+    | Chip | Asset |
+    |------|--------|
+    | Apple Silicon (M1+) | `o2t_*_darwin_arm64.tar.gz` |
+    | Intel | `o2t_*_darwin_amd64.tar.gz` |
+
     ```bash
-    # example (macOS arm64)
-    tar -xzf o2t_*_darwin_arm64.tar.gz
-    ./o2t version
+    # auto-detect OS/CPU (recommended)
+    curl -fsSL https://raw.githubusercontent.com/LegendNero/openapi-to-agent-tools/main/scripts/install.sh | bash
+
+    # or manual Apple Silicon
+    tar -xzf o2t_*_darwin_arm64.tar.gz && ./o2t version
+    # or manual Intel Mac
+    tar -xzf o2t_*_darwin_amd64.tar.gz && ./o2t version
     ```
+
+    Docs: [English](README.md) · [简体中文](README.zh-CN.md)

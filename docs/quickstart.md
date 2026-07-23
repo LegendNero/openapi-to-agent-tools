@@ -1,13 +1,27 @@
 # Quickstart
 
+[English](quickstart.md) · README: [EN](../README.md) / [中文](../README.zh-CN.md)
+
 ## Prerequisites
 
-- Go 1.22+ (to build from source), or a released `o2t` binary
+- A released `o2t` binary, or Go 1.22+ to build from source
 
-## Build
+## Install binary (macOS Intel + Apple Silicon)
 
 ```bash
-cd tools/openapi-to-agent-tools
+# auto-detect chip (arm64 / x86_64)
+curl -fsSL https://raw.githubusercontent.com/LegendNero/openapi-to-agent-tools/main/scripts/install.sh | bash
+o2t version
+```
+
+| Mac chip | Asset |
+|----------|--------|
+| Apple Silicon | `*_darwin_arm64.tar.gz` |
+| Intel | `*_darwin_amd64.tar.gz` |
+
+## Build from source
+
+```bash
 make build
 ./bin/o2t version
 ```

@@ -1,5 +1,7 @@
 # openapi-to-agent-tools (`o2t`)
 
+[**English**](README.md) | [简体中文](README.zh-CN.md)
+
 **Turn OpenAPI 3.x into Agent-ready tools — with risk, side-effect, and confirmation metadata — in one command.**
 
 [![CI](https://github.com/LegendNero/openapi-to-agent-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/LegendNero/openapi-to-agent-tools/actions/workflows/ci.yml)
@@ -15,8 +17,8 @@ Most OpenAPI→tool converters stop at `name` + `JSON Schema`.
 ## Demo (30 seconds)
 
 ```bash
-go install github.com/legendnero/openapi-to-agent-tools/cmd/o2t@v0.1.0
-# or: download a release binary from GitHub Releases
+# one-line install (auto-detects macOS Intel / Apple Silicon, Linux, Windows)
+curl -fsSL https://raw.githubusercontent.com/LegendNero/openapi-to-agent-tools/main/scripts/install.sh | bash
 
 o2t import --spec ./examples/petstore/openapi.yaml --out ./tools
 o2t lint ./tools
@@ -60,20 +62,66 @@ o2t lint ./tools-messy --format json
 
 ## Install
 
-### Binary (recommended)
+### macOS (Intel + Apple Silicon)
 
-Download from [Releases](https://github.com/LegendNero/openapi-to-agent-tools/releases)  
-(`linux` / `darwin` / `windows` · `amd64` / `arm64`).
+Both chip architectures ship as separate release assets:
+
+| Chip | `uname -m` | Asset |
+|------|------------|--------|
+| **Apple Silicon** (M1/M2/M3/M4…) | `arm64` | `o2t_*_darwin_arm64.tar.gz` |
+| **Intel** | `x86_64` | `o2t_*_darwin_amd64.tar.gz` |
+
+**Recommended: auto-detect**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LegendNero/openapi-to-agent-tools/main/scripts/install.sh | bash
+# install to custom dir:
+curl -fsSL https://raw.githubusercontent.com/LegendNero/openapi-to-agent-tools/main/scripts/install.sh | bash -s -- -b /usr/local/bin
+```
+
+**Manual download**
+
+```bash
+# Apple Silicon
+curl -fsSL -o o2t.tgz -L \
+  https://github.com/LegendNero/openapi-to-agent-tools/releases/latest/download/o2t_0.1.0_darwin_arm64.tar.gz
+tar -xzf o2t.tgz && sudo mv o2t /usr/local/bin/ && o2t version
+
+# Intel Mac
+curl -fsSL -o o2t.tgz -L \
+  https://github.com/LegendNero/openapi-to-agent-tools/releases/latest/download/o2t_0.1.0_darwin_amd64.tar.gz
+tar -xzf o2t.tgz && sudo mv o2t /usr/local/bin/ && o2t version
+```
+
+Check which binary you need:
+
+```bash
+uname -m          # arm64 → Apple Silicon; x86_64 → Intel
+file $(which o2t) # should match your CPU (not an x86 binary under Rosetta unless intentional)
+```
+
+> If you see “bad CPU type in executable”, you downloaded the wrong arch. Re-run the install script or pick the matching asset above.
+
+### Linux / Windows
+
+| Platform | Assets |
+|----------|--------|
+| Linux | `o2t_*_linux_amd64.tar.gz`, `o2t_*_linux_arm64.tar.gz` |
+| Windows | `o2t_*_windows_amd64.zip` |
+
+All builds: [Releases](https://github.com/LegendNero/openapi-to-agent-tools/releases).
 
 ### From source (Go 1.22+)
 
 ```bash
-go install github.com/legendnero/openapi-to-agent-tools/cmd/o2t@latest
+go install github.com/legendnero/openapi-to-agent-tools/cmd/o2t@v0.1.0
 # or
 git clone https://github.com/LegendNero/openapi-to-agent-tools.git
 cd openapi-to-agent-tools
 make build && ./bin/o2t version
 ```
+
+`go install` builds **native** code for the machine you compile on (including both Mac chips).
 
 ## What you get
 
@@ -140,6 +188,7 @@ Optional upgrade link: `O2T_UPGRADE_URL=https://your-product.example`.
 - [SPEC](SPEC.md)
 - [Roadmap](ROADMAP.md)
 - [Launch notes](docs/LAUNCH.md)
+- [简体中文 README](README.zh-CN.md)
 
 ## Open Core / commercial
 
