@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: Payments API
+  version: 0.2.0
+  description: High-risk write operations for governance demos
+paths:
+  /v1/payments:
+    post:
+      operationId: createPayment
+      summary: Create payment
+      description: Charge a customer and create a payment record.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, currency, customer_id]
+              properties:
+                amount:
+                  type: integer
+                  description: Amount in minor units
+                currency:
+                  type: string
+                customer_id:
+                  type: string
+      responses:
+        "200":
+          description: Payment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Payment"
+  /v1/payments/{paymentId}/refund:
+    post:
+      operationId: refundPayment
+      summary: Refund payment
+      description: Refund a captured payment in full or partial.
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: integer
+      responses:
+        "200":
+          description: Refund result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  refund_id:
+                    type: string
+                  status:
+                    type: string
+  /v1/payments/{paymentId}:
+    delete:
+      operationId: voidPayment
+      summary: Void payment
+      description: Void an uncaptured payment authorization.
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Voided
+  /admin/transfers:
+    post:
+      operationId: adminTransfer
+      summary: Admin fund transfer
+      description: Privileged transfer between accounts.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [from, to, amount]
+              properties:
+                from:
+                  type: string
+                to:
+                  type: string
+                amount:
+                  type: integer
+      responses:
+        "200":
+          description: Transfer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  transfer_id:
+                    type: string
+components:
+  schemas:
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        amount:
+          type: integer

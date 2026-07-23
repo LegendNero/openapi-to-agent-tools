@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
+      - name: Build
+        run: go build -o bin/o2t ./cmd/o2t
+      - name: Smoke
+        run: |
+          ./bin/o2t version
+          ./bin/o2t import --spec examples/petstore/openapi.yaml --out /tmp/o2t-tools --no-tips
+          ./bin/o2t lint /tmp/o2t-tools
+          ./bin/o2t export --in /tmp/o2t-tools --format openai --out /tmp/o2t-export
+          ./bin/o2t export --in /tmp/o2t-tools --format mcp --out /tmp/o2t-mcp
