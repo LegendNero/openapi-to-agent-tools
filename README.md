@@ -187,7 +187,6 @@ Optional upgrade link: `O2T_UPGRADE_URL=https://your-product.example`.
 - [Export formats](docs/export-formats.md)
 - [SPEC](SPEC.md)
 - [Roadmap](ROADMAP.md)
-- [Launch notes](docs/LAUNCH.md)
 - [简体中文 README](README.zh-CN.md)
 
 ## Open Core / commercial

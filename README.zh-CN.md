@@ -183,11 +183,11 @@ o2t export --in <dir> --format platform|openai|langchain|mcp --out <dir>
 ## 文档
 
 - [Quickstart（英文）](docs/quickstart.md)
+- [快速开始（中文）](docs/quickstart.zh-CN.md)
 - [Tool definition](docs/tool-definition.md)
 - [Export formats](docs/export-formats.md)
 - [SPEC](SPEC.md)
 - [Roadmap](ROADMAP.md)
-- [Launch 发帖文案](docs/LAUNCH.md)
 - [English README](README.md)
 
 ## 开源与商业（Open Core）
