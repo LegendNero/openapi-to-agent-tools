@@ -61,6 +61,24 @@ func pathOf(tool *tooldef.ToolDraft) string {
 	return fmt.Sprintf("%s %s", tool.Metadata.Source.Method, tool.Metadata.Source.Path)
 }
 
+// MissingOperationID is an opt-in hint for OpenAPI tools named from the method and path.
+type MissingOperationID struct{}
+
+func (MissingOperationID) ID() string { return "MISSING_OPERATION_ID" }
+func (r MissingOperationID) Check(tool *tooldef.ToolDraft) []tooldef.Finding {
+	source := tool.Metadata.Source
+	if source.Type != "openapi" || strings.TrimSpace(source.OperationID) != "" {
+		return nil
+	}
+	return []tooldef.Finding{{
+		Tool:     tool.Metadata.Name,
+		Code:     r.ID(),
+		Severity: tooldef.SeverityInfo,
+		Message:  "缺少 operationId，工具名由 HTTP 方法和路径生成；建议为操作设置明确的 operationId",
+		Path:     pathOf(tool),
+	}}
+}
+
 type ruleMissingDescription struct{}
 
 func (ruleMissingDescription) ID() string { return "MISSING_DESCRIPTION" }

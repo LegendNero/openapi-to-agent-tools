@@ -126,6 +126,7 @@ Defaults:
 | `EMPTY_OUTPUT_SCHEMA` | warning | output_schema empty or generic `{type:object}` without properties and warning was annotated |
 | `NAME_TOO_LONG` | error | name length > 64 |
 | `NAME_INVALID` | error | name does not match `^[a-z0-9][a-z0-9._]*$` |
+| `MISSING_OPERATION_ID` | info | Only with `o2t lint --check-operation-id`: an OpenAPI source has an absent or blank `operation_id`, so naming falls back to the HTTP method and path. |
 | `WRITE_OPERATION` | info | side_effect is write/delete/execute |
 
 ## 6. CLI exit codes

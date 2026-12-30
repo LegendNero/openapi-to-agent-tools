@@ -156,7 +156,7 @@ Frozen contract: [SPEC.md](SPEC.md).
 o2t version
 o2t doctor
 o2t import --spec <file|url> --out <dir> [--format yaml|json] [--include-deprecated]
-o2t lint <tools-dir|file> [--format text|json] [--fail-on warning|error]
+o2t lint <tools-dir|file> [--format text|json] [--fail-on warning|error] [--check-operation-id]
 o2t export --in <dir> --format platform|openai|langchain|mcp --out <dir>
 ```
 
