@@ -12,8 +12,9 @@ import (
 
 func newLintCmd() *cobra.Command {
 	var (
-		format string
-		failOn string
+		format           string
+		failOn           string
+		checkOperationID bool
 	)
 	cmd := &cobra.Command{
 		Use:   "lint [tools-dir|file]",
@@ -24,7 +25,11 @@ func newLintCmd() *cobra.Command {
 			if err != nil {
 				return exitError{Code: 1, Msg: err.Error()}
 			}
-			rep := lint.Run(tools, lint.DefaultRules())
+			rules := lint.DefaultRules()
+			if checkOperationID {
+				rules = append(rules, lint.MissingOperationID{})
+			}
+			rep := lint.Run(tools, rules)
 			switch strings.ToLower(format) {
 			case "json":
 				if err := report.PrintLintJSON(cmd.OutOrStdout(), rep); err != nil {
@@ -41,6 +46,7 @@ func newLintCmd() *cobra.Command {
 	}
 	cmd.Flags().StringVar(&format, "format", "text", "text|json")
 	cmd.Flags().StringVar(&failOn, "fail-on", "", "fail if severity reached: warning|error")
+	cmd.Flags().BoolVar(&checkOperationID, "check-operation-id", false, "report OpenAPI operations without an operationId")
 	return cmd
 }
 

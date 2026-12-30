@@ -56,6 +56,38 @@ func TestMissingDescription(t *testing.T) {
 	}
 }
 
+func TestMissingOperationID(t *testing.T) {
+	tool := sample("get.x", tooldef.SideRead, tooldef.ConfirmNever, tooldef.RiskLow, "Read x")
+	tool.Metadata.Source.Type = "openapi"
+	tool.Metadata.Source.Method = "GET"
+	tools := []*tooldef.ToolDraft{tool}
+	if r := Run(tools, nil); len(r.Findings) != 0 {
+		t.Fatalf("check should be opt-in, got %+v", r.Findings)
+	}
+
+	rules := append(DefaultRules(), MissingOperationID{})
+	for _, id := range []string{"", " \t "} {
+		tool.Metadata.Source.OperationID = id
+		r := Run(tools, rules)
+		if len(r.Findings) != 1 || r.Summary.Infos != 1 {
+			t.Fatalf("operationId %q: expected one info, got %+v", id, r)
+		}
+		f := r.Findings[0]
+		if f.Code != "MISSING_OPERATION_ID" || f.Severity != tooldef.SeverityInfo || f.Tool != "get.x" || f.Path != "GET /x" {
+			t.Fatalf("unexpected finding: %+v", f)
+		}
+	}
+	tool.Metadata.Source.OperationID = " readX "
+	if r := Run(tools, rules); len(r.Findings) != 0 {
+		t.Fatalf("non-empty operationId: %+v", r.Findings)
+	}
+	tool.Metadata.Source.Type = "manual"
+	tool.Metadata.Source.OperationID = ""
+	if r := Run(tools, rules); len(r.Findings) != 0 {
+		t.Fatalf("not an OpenAPI tool: %+v", r.Findings)
+	}
+}
+
 func TestNameInvalid(t *testing.T) {
 	tool := sample("Bad Name!", tooldef.SideRead, tooldef.ConfirmNever, tooldef.RiskLow, "ok description here")
 	r := Run([]*tooldef.ToolDraft{tool}, DefaultRules())
